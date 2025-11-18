@@ -1,7 +1,6 @@
 <?php 
 include 'config.php';
 
-// Add Event
 if (isset($_POST['add_event'])) {
     $evName = $_POST['evName'];
     $evDate = $_POST['evDate'];
@@ -12,7 +11,6 @@ if (isset($_POST['add_event'])) {
     exit;
 }
 
-// Update Event
 if (isset($_POST['update_event'])) {
     $evCode = $_POST['evCode'];
     $evName = $_POST['evName'];
@@ -28,7 +26,6 @@ if (isset($_POST['update_event'])) {
     exit;
 }
 
-// Delete Event
 if (isset($_GET['delete_event'])) {
     $id = $_GET['delete_event'];
     $conn->query("DELETE FROM events WHERE evCode='$id'");
@@ -36,7 +33,6 @@ if (isset($_GET['delete_event'])) {
     exit;
 }
 
-// Search Event
 $search_result = null;
 if (isset($_POST['search_event'])) {
     $keyword = $_POST['keyword'];
@@ -100,7 +96,6 @@ if (isset($_POST['search_event'])) {
     <a href="index.php">Back to Dashboard</a>
 </div>
 
-    <!-- ADD EVENT -->
     <div class="box">
         <h3>Add Event</h3>
         <form method="POST">
@@ -118,7 +113,6 @@ if (isset($_POST['search_event'])) {
         </form>
     </div>
 
-    <!-- SEARCH EVENT -->
     <div class="box">
         <h3>Search Event</h3>
         <form method="POST">
@@ -144,7 +138,7 @@ if (isset($_POST['search_event'])) {
                     <td><?= $row['evDate'] ?></td>
                     <td>$<?= $row['evFee'] ?></td>
                     <td>
-                        <!-- Update form -->
+
                         <form method="POST" style="display:inline-block;">
                             <input type="hidden" name="evCode" value="<?= $row['evCode'] ?>">
                             <input type="hidden" name="evName" value="<?= $row['evName'] ?>">
@@ -153,7 +147,7 @@ if (isset($_POST['search_event'])) {
                             <button class="btn-edit" name="update_event">Update</button>
                         </form>
                         
-                        <!-- Delete link -->
+
                         <a href="?delete_event=<?= $row['evCode'] ?>" 
                            onclick="return confirm('Delete this event?')">
                             <button class="btn-delete">Delete</button>
@@ -167,7 +161,6 @@ if (isset($_POST['search_event'])) {
         <?php endif; ?>
     </div>
 
-    <!-- VIEW ALL EVENTS -->
     <div class="box">
         <h3>All Events</h3>
         <table>

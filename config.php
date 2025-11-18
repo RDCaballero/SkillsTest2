@@ -1,7 +1,7 @@
 <?php
 $host = 'localhost';
 $user = 'root';
-$password = '';
+$password = 'rcaballero1';
 $database = 'events_db';
 
 $conn = new mysqli($host, $user, $password, $database);

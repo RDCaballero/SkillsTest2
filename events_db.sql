@@ -1,6 +1,3 @@
--- Database: events_db
-
--- Events Table
 CREATE TABLE events (
     evCode INT AUTO_INCREMENT PRIMARY KEY,
     evName VARCHAR(255) NOT NULL,
@@ -8,7 +5,6 @@ CREATE TABLE events (
     evFee DECIMAL(10,2) NOT NULL
 );
 
--- Participants Table
 CREATE TABLE participants (
     partID INT AUTO_INCREMENT PRIMARY KEY,
     partFName VARCHAR(100) NOT NULL,
@@ -16,7 +12,6 @@ CREATE TABLE participants (
     partDRate DECIMAL(5,2) DEFAULT 0
 );
 
--- Registration Table
 CREATE TABLE registration (
     regCode INT AUTO_INCREMENT PRIMARY KEY,
     partID INT,

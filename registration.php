@@ -1,7 +1,6 @@
 <?php 
 include 'config.php';
 
-// Handle registration
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['register'])) {
     $partID = $conn->real_escape_string($_POST['partID']);
     $evCode = $conn->real_escape_string($_POST['evCode']);
@@ -49,7 +48,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['register'])) {
     <div class="box">
         <h1>Participant Registration</h1>
 
-        <!-- Registration Form -->
         <form method="POST">
             <input type="hidden" name="register" value="1">
             
@@ -90,7 +88,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['register'])) {
         </form>
     </div>
 
-    <!-- Registration Records -->
     <div class="box">
         <h3>Registration Records (Latest to Oldest)</h3>
         <table>

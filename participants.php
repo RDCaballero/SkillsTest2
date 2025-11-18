@@ -1,7 +1,6 @@
 <?php 
 include 'config.php';
 
-// Add Participant
 if (isset($_POST['add_participant'])) {
     $partFName = $_POST['partFName'];
     $partLName = $_POST['partLName'];
@@ -13,7 +12,6 @@ if (isset($_POST['add_participant'])) {
     exit;
 }
 
-// Update Participant
 if (isset($_POST['update_participant'])) {
     $partID    = $_POST['partID'];
     $partFName = $_POST['partFName'];
@@ -29,7 +27,6 @@ if (isset($_POST['update_participant'])) {
     exit;
 }
 
-// Delete Participant
 if (isset($_GET['delete_participant'])) {
     $id = $_GET['delete_participant'];
     $conn->query("DELETE FROM participants WHERE partID='$id'");
@@ -37,7 +34,6 @@ if (isset($_GET['delete_participant'])) {
     exit;
 }
 
-// Search Participant
 $search_result = null;
 if (isset($_POST['search_participant'])) {
     $keyword = $_POST['keyword'];
@@ -81,7 +77,6 @@ if (isset($_POST['search_participant'])) {
         <a href="index.php">Back to Dashboard</a>
     </div>
 
-    <!-- ADD PARTICIPANT -->
     <div class="box">
         <h3>Add Participant</h3>
         <form method="POST">
@@ -99,7 +94,6 @@ if (isset($_POST['search_participant'])) {
         </form>
     </div>
 
-    <!-- SEARCH PARTICIPANT -->
     <div class="box">
         <h3>Search Participant</h3>
         <form method="POST">
@@ -145,7 +139,6 @@ if (isset($_POST['search_participant'])) {
         <?php endif; ?>
     </div>
 
-    <!-- VIEW ALL PARTICIPANTS -->
     <div class="box">
         <h3>All Participants</h3>
         <table>

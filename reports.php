@@ -1,13 +1,11 @@
 <?php
 include 'config.php';
 
-// Filter by event
 $filter = "";
 if (isset($_GET['event_filter']) && $_GET['event_filter'] != '') {
     $filter = "WHERE e.evCode = ".$conn->real_escape_string($_GET['event_filter']);
 }
 
-// Get registrations
 $report = $conn->query("SELECT e.evName, p.partFName, p.partLName, r.regDate, r.regFeePaid, e.evFee
                         FROM registration r
                         JOIN participants p ON r.partID = p.partID
@@ -15,7 +13,6 @@ $report = $conn->query("SELECT e.evName, p.partFName, p.partLName, r.regDate, r.
                         $filter
                         ORDER BY r.regDate DESC");
 
-// Get summary
 $stats = $conn->query("SELECT COUNT(*) as totalReg, SUM(r.regFeePaid) as totalPaid, SUM(e.evFee) as totalOriginal
                        FROM registration r
                        JOIN events e ON r.evCode = e.evCode
@@ -34,7 +31,6 @@ $stat = $stats->fetch_assoc();
 
     <h1>Registration Reports</h1>
 
-    <!-- Filter -->
     <form method="GET">
         Filter by Event:
         <select name="event_filter" onchange="this.form.submit()">
@@ -50,7 +46,6 @@ $stat = $stats->fetch_assoc();
         </select>
     </form>
 
-    <!-- Table -->
     <table border="1" cellpadding="5" cellspacing="0" style="margin-top:10px; width:100%;">
         <tr>
             <th>Event Name</th>
@@ -68,7 +63,6 @@ $stat = $stats->fetch_assoc();
         <?php endwhile; ?>
     </table>
 
-    <!-- Summary -->
     <h3>Summary</h3>
     Total Registrations: <?= $stat['totalReg'] ?><br>
     Total Fees Paid: <?= $stat['totalPaid'] ?><br>
